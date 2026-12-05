@@ -1,3 +1,4 @@
+import "./preview-leg-picker";
 import { HomeAssistant, LovelaceCard } from "../types";
 
 interface AddConfig {
@@ -77,6 +78,7 @@ class FlightStatusTrackerAddCard extends HTMLElement implements LovelaceCard {
             { entity: "text.flight_status_tracker_add_flight_notes", name: "Notes (optional)" },
           ],
         },
+        { type: "custom:flight-status-tracker-preview-leg-picker" },
         {
           type: "custom:tailwindcss-template-card",
           content: `
@@ -87,7 +89,8 @@ class FlightStatusTrackerAddCard extends HTMLElement implements LovelaceCard {
 {% set warn = p.get('warning') %}
 {% set hint = p.get('hint') %}
 
-{% if not f %}
+{% if not f and p.get('legs') %}
+{% elif not f %}
 <div class='rounded-2xl bg-[rgba(255,255,255,0.04)] p-4 space-y-3'>
   <div>
     <div class='text-sm opacity-80'>No preview yet.</div>
@@ -272,7 +275,13 @@ class FlightStatusTrackerAddCard extends HTMLElement implements LovelaceCard {
           type: "horizontal-stack",
           cards: [
             { type: "custom:mushroom-entity-card", entity: "button.flight_status_tracker_preview_from_inputs", name: "Search", icon: "mdi:magnify", tap_action: { action: "call-service", service: "button.press", target: { entity_id: "button.flight_status_tracker_preview_from_inputs" } } },
-            { type: "custom:mushroom-entity-card", entity: "button.flight_status_tracker_confirm_add_preview", name: "Add Flight", icon: "mdi:content-save", tap_action: { action: "call-service", service: "button.press", target: { entity_id: "button.flight_status_tracker_confirm_add_preview" } } },
+            {
+              type: "custom:mushroom-template-card",
+              entity: "button.flight_status_tracker_confirm_add_preview",
+              primary: `{% set p = state_attr('sensor.flight_status_tracker_add_preview', 'preview') or {} %}{% set n = (p.get('selected_leg_ids') or []) | length %}{{ 'Add ' ~ n ~ ' Flights' if n > 1 else 'Add Flight' }}`,
+              icon: "mdi:content-save",
+              tap_action: { action: "call-service", service: "button.press", target: { entity_id: "button.flight_status_tracker_confirm_add_preview" } },
+            },
             { type: "custom:mushroom-entity-card", entity: "button.flight_status_tracker_clear_preview", name: "Clear", icon: "mdi:close-circle", tap_action: { action: "call-service", service: "button.press", target: { entity_id: "button.flight_status_tracker_clear_preview" } } },
           ],
         },

@@ -25,6 +25,8 @@ Primary integration docs:
    - Type: `module`
 
 
+When Add Flight finds multiple legs for the same flight number and date, choose the legs to add. Enter a departure airport before searching to narrow the results.
+
 ## Required Frontend Dependencies
 
 Install these from **HACS > Frontend** before using the cards:
@@ -89,6 +91,8 @@ This repo follows the integration contract:
 
 
 ## Release Notes
+
+- `v1.1.18`: Choose one or more matching legs in Add Flight. Requires Flight Status Tracker `v2.2.19` for multi-leg results.
 
 - `v1.1.17`: Label predicted or revised departures as **Estimated Departure** in the Add Flight and Flight List cards.
 - `v1.1.16`: Improve neutral/Unknown main departure and arrival time contrast using the Home Assistant theme text color, and display timezone labels at full opacity. Previous-time styling and status colors are preserved.
