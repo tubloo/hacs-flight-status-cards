@@ -29,6 +29,7 @@ This file defines default instructions for AI coding assistants working in this 
 - The list card currently expects refresh-facing UI fields such as `updated_ago_min`, `next_update_in_min`, `next_update_abs`, `status_error_text`, and `source` inside `ui`.
 - The diagnostics card expects API period sensors to expose totals plus flow-breakdown attributes (`by_flow`, `provider_flows`, `flow_*`, `provider_flow_*`) so the API trend charts can render stacked series by flow.
 - The Add Flight card should render airport-local preview times as the primary row and Home Assistant-local `dep/arr.*_viewer_local` times as a secondary row; append the secondary date in parentheses only when the Home Assistant-local date differs from the airport-local date.
+- Label a displayed departure estimate as Estimated Departure in both Add Flight and Flight List. Use Departed for actual times and Scheduled Departure for the scheduled time.
 - `Next update` belongs on its own line below `Updated`. For terminal flights such as Arrived/Cancelled, the card should render `No further updates` rather than implying another poll is scheduled.
 - Neutral main departure/arrival times use the Home Assistant primary text color for light/dark theme readability; timezone labels inherit the time color at full opacity. Preserve separate previous-time styling and status-specific time colors.
 - Default entity IDs should match the integration defaults when possible.

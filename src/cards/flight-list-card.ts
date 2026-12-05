@@ -282,7 +282,7 @@ class FlightStatusTrackerListCard extends HTMLElement implements LovelaceCard {
     </div>\\
     <div class='grid grid-cols-2 gap-x-4 gap-y-1 text-sm'>\\
       <div class='opacity-80'>{{ dep_label_line }}</div><div class='opacity-80'>{{ arr_label_line }}</div>\\
-      <div class='opacity-70'>{{ 'Departed' if dep.get('actual') else 'Scheduled Departure' }}</div><div class='opacity-70'>{{ 'Estimated Arrival' if (arr.get('actual') or arr.get('estimated')) else 'Scheduled Arrival' }}</div>\\
+      <div class='opacity-70'>{{ 'Departed' if dep.get('actual') else 'Estimated Departure' if dep.get('estimated') else 'Scheduled Departure' }}</div><div class='opacity-70'>{{ 'Estimated Arrival' if (arr.get('actual') or arr.get('estimated')) else 'Scheduled Arrival' }}</div>\\
       <div class='text-2xl font-semibold {{ time_color }}'>{{ dep_primary }}<span class='text-xs ml-1'>{{ dep_tz }}</span></div>\\
       <div class='text-2xl font-semibold {{ time_color }}'>{{ arr_primary }}<span class='text-xs ml-1'>{{ arr_tz }}</span></div>\\
       {% if show_strike_row %}\\

@@ -90,6 +90,7 @@ This repo follows the integration contract:
 
 ## Release Notes
 
+- `v1.1.17`: Label predicted or revised departures as **Estimated Departure** in the Add Flight and Flight List cards.
 - `v1.1.16`: Improve neutral/Unknown main departure and arrival time contrast using the Home Assistant theme text color, and display timezone labels at full opacity. Previous-time styling and status colors are preserved.
 
 - `v1.1.15`: Show `-` on one side of Add Flight preview rows when the other side has data, while still hiding entire rows when both sides are empty.
